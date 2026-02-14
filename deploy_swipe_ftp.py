@@ -15,7 +15,7 @@ LOCAL_ROOT = r"c:\Users\user\Desktop\swipeQ"
 
 # Files/Dirs to upload
 # Added "question" directory
-UPLOAD_LIST = ["survey.html", "css", "images", "videos", "js", "question"]
+UPLOAD_LIST = ["index.html", "css", "images", "videos", "js", "question"]
 
 def upload_file(ftp, local_path, remote_file):
     print(f"Uploading {local_path} to {remote_file}...")
@@ -32,7 +32,7 @@ def upload_directory(ftp, local_dir, remote_dir):
     ftp.cwd(remote_dir)
     try:
         for item in os.listdir(local_dir):
-            if item == "deploy_swipe_ftp.py" or item == ".git" or item == "RECOVER_CP_survey.html" or item.endswith(".bak"):
+            if item == "deploy_swipe_ftp.py" or item == ".git" or item == "RECOVER_CP_survey.html" or item.endswith(".bak") or item == ".gitignore":
                 continue
                 
             local_path = os.path.join(local_dir, item)
@@ -67,11 +67,7 @@ def main():
                 upload_directory(ftp, local_path, item)
             else:
                 # File Upload
-                remote_name = item
-                if item == "survey.html":
-                    remote_name = "index.html" # Rename survey.html to index.html on server
-                
-                upload_file(ftp, local_path, remote_name)
+                upload_file(ftp, local_path, item)
         
         print("Deployment complete.")
         

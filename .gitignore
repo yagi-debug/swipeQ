@@ -7,3 +7,9 @@ desktop.ini
 node_modules/
 .vscode/
 .idea/
+
+# Deployment scripts (Security)
+deploy_*.py
+check_ftp_status.py
+*.log
+*.env
