@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Test</title>
+</head>
+
+<body>
+    <h1>Video Playback Test</h1>
+    <p>If the video below does not play, it means the browser does not support this file format (.MOV).</p>
+    <div style="max-width: 100%; width: 500px; border: 2px solid red;">
+        <video controls autoplay loop muted playsinline style="width: 100%;">
+            <source src="videos/testmov.MOV" type="video/quicktime">
+            <source src="videos/testmov.MOV" type="video/mp4">
+            Video not supported.
+        </video>
+    </div>
+</body>
+
+</html>

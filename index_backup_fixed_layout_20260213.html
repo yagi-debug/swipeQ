@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-MCK67SKX');</script>
+    <!-- End Google Tag Manager -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美容整体ReLUMI - アンケート＆クーポン</title>
+
+    <!-- Question LP Styles -->
+    <link rel="stylesheet" href="question/assets/css/style.css">
+
+    <!-- Swipe LP Styles -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="css/custom_swipe.css?v=29">
+
+    <!-- Combined Page Styles -->
+    <style>
+        /* Override generic styles from Question LP & Swipe LP */
+        html,
+        body {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+            /* Undo Swipe max-width */
+            background-color: #fff !important;
+            /* Force white background */
+            display: block !important;
+            overflow-x: hidden;
+        }
+
+        /* Question LP Wrapper */
+        #question-lp-section {
+            width: 100%;
+            min-height: 100dvh;
+            /* Use dynamic viewport height */
+            position: relative;
+            z-index: 100;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            /* Align top to avoid top whitespace on some devices */
+        }
+
+        .phone {
+            /* .phone has its own width/aspect-ratio logic in style.css */
+            margin: 0 auto;
+            /* Center horizontally */
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+            /* Optional: nice separation on PC */
+        }
+
+        /* Swipe LP Wrapper (Initially Hidden) */
+        #swipe-lp-section {
+            width: 100%;
+            max-width: 600px;
+            /* Constrain Swipe LP like original body style */
+            margin: 0 auto;
+            /* Center Swipe LP */
+            height: 100dvh;
+            position: relative;
+            background: #fff;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            overflow: hidden;
+            /* Ensure content doesn't spill */
+        }
+
+        /* Ensure Swiper takes full height */
+        .swiper {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Hide Scrollbar for Swiper section to feel like app */
+        #swipe-lp-section::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+
+    <!-- Google Fonts (from Question LP) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&amp;family=Noto+Serif+JP:wght@200..900&amp;display=swap"
+        rel="stylesheet">
+
+    <!-- Google tag (gtag.js) from Swipe LP -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-709ZJCF1RT"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-709ZJCF1RT');
+    </script>
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MCK67SKX" height="0" width="0"
+            style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <!-- Question LP Section -->
+    <div id="question-lp-section">
+        <div class="phone" role="application">
+            <div class="canvas">
+                <div class="stepbar__wrap">
+                    <div class="header-image">
+                        <img src="question/assets/img/header.png" alt="ヘッダー画像">
+                    </div>
+                    <div class="stepbar" id="stepbar">
+                        <div class="seg active"><i style="width: 100%;"></i></div>
+                        <div class="seg"><i style="width: 100%;"></i></div>
+                        <div class="seg"><i style="width: 100%;"></i></div>
+                        <div class="seg"><i style="width: 100%;"></i></div>
+                        <div class="seg"><i style="width: 100%;"></i></div>
+                    </div>
+                </div>
+
+                <div class="stage no-before" id="stage">
+                    <div class="campaign" style="display: none;">
+                        <div class="campaign__image">
+                            <img src="question/assets/img/campaign-kv.png" alt="キービジュアル画像">
+                        </div>
+                    </div>
+
+                    <button class="nav prev" id="prevBtn" aria-label="前へ"></button>
+                    <button class="nav next is-hidden" id="nextBtn" aria-label="次へ"></button>
+
+                    <div class="bg" id="bg">
+                        <img src="question/assets/img/last-image.png" fetchpriority="high" alt="" style="opacity: 1;"
+                            loading="eager" decoding="async">
+                        <video id="mainVideo" src="question/assets/video/bg4.mp4"
+                            poster="question/assets/video/bg4-thumb.webp" preload="auto" muted="" playsinline=""
+                            autoplay="" loop=""
+                            style="opacity: 1; transition: opacity 0.15s linear; display: none;"></video>
+                    </div>
+
+                    <!-- Question Card (Dynamic) -->
+                    <div class="card" id="qCard" hidden="">
+                        <div class="card-inner">
+                            <p class="title" id="qTitle">整体には<br>興味がありますか？</p>
+                            <div class="choice" id="qChoices">
+                                <!-- Options injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cta" id="cta">
+                        <div id="ctaBtn" class="cta-image">
+                            <img src="question/assets/img/cta-btn.png" alt="CTAボタン">
+                        </div>
+                        <ul class="company__links">
+                            <li class="company__links-item">
+                                <a href="question/kaisyagaiyou.html" target="_blank">運営者情報</a>
+                            </li>
+                            <li class="company__links-item">
+                                <a href="question/policy.html" target="_blank">プライバシーポリシー</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Swipe LP Section -->
+    <div id="swipe-lp-section">
+        <!-- SWIPER CONTAINER -->
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <!-- Page 1: Main Visual -->
+                <div class="swiper-slide page-1">
+                    <div class="slide-background"
+                        style="background: none !important; background-image: none !important;">
+                        <video autoplay loop muted playsinline webkit-playsinline preload="auto" fetchpriority="high"
+                            style="width: 100%; height: 100%; object-fit: cover; filter: brightness(1.2);">
+                            <source src="videos/IMG_1078_2.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="p1-centered-text"
+                        style="position: absolute; top: 38%; left: 50%; transform: translate(-50%, -50%); width: 100%; text-align: center; z-index: 20;">
+                        <p class="p1-catch-small" style="text-align: center; line-height: 1.25; margin: 0;">
+                            <span
+                                style="font-size: 2.0rem; font-weight: bold; color: #C00020; display: block; margin-bottom: 5px;">マッサージは卒業！</span>
+                        <div style="position: relative; display: block; height: 3rem; margin-bottom: 0px;">
+                            <span class="text-white-outline-layer"
+                                style="position: absolute; top: 0; left: 0; width: 100%; text-align: center; font-size: 2.5rem; font-weight: bold; z-index: 1;">一生モノの</span>
+                            <span class="text-gold-fill-layer"
+                                style="position: absolute; top: 0; left: 0; width: 100%; text-align: center; font-size: 2.5rem; font-weight: bold; z-index: 2;">一生モノの</span>
+                        </div>
+                        <div style="position: relative; display: block; height: 3rem;">
+                            <span class="text-white-outline-layer"
+                                style="position: absolute; top: 0; left: 0; width: 100%; text-align: center; font-size: 2.5rem; font-weight: bold; z-index: 1;">疲れない体へ</span>
+                            <span class="text-gold-fill-layer"
+                                style="position: absolute; top: 0; left: 0; width: 100%; text-align: center; font-size: 2.5rem; font-weight: bold; z-index: 2;">疲れない体へ</span>
+                        </div>
+                        </p>
+                    </div>
+                    <div class="slide-content page-1-content">
+                        <div class="p1-header">
+                            <div class="p1-logo">美容整体ReLUMI</div>
+                            <div class="p1-header-right">
+                                <div class="p1-flag">
+                                    <span class="p1-flag-big">1万人</span><span class="p1-flag-small">が選ぶ</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p1-ribbon">
+                            <span class="ribbon-text">初回<span style="font-size: 1.5em; font-weight: 800;"
+                                    id="p1-discount-val">92</span>%OFF<br>クーポン券</span>
+                        </div>
+                        <div class="p1-main-visual"></div>
+                        <div class="p1-bottom-wrapper">
+                            <div class="p1-tagline-right"
+                                style="letter-spacing: normal !important; font-weight: bold; color: #333; line-height: 1.4; margin: 0; text-align: center; width: 100%;">
+                                その場しのぎではなく<span style="font-size: 1.3em; color: #B08D55;">根本改善</span>を叶える
+                            </div>
+                            <div class="p1-bottom-offer">
+                                <div class="p1-seal">
+                                    <div class="seal-inner">
+                                        <span>姿勢改善</span>
+                                        <span>専門院</span>
+                                    </div>
+                                </div>
+                                <div class="p1-text-group">
+                                    <div class="p1-price-box">
+                                        <div class="p1-price-label">
+                                            <span class="p1-label-normal">通常 15,400円</span>
+                                            <span class="p1-label-menu"
+                                                style="font-size: 12.3px !important;">根本原因診断＋全身美容整体コース が</span>
+                                        </div>
+                                        <div class="p1-price-value">
+                                            <span class="p1-price-num price-val-3300">1,100</span><span
+                                                class="p1-price-unit">円で受けられる！</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 2: Achievements -->
+                <div class="swiper-slide page-2">
+                    <div class="slide-background">
+                        <video loop muted playsinline webkit-playsinline preload="none" id="p2-video"
+                            style="width: 100%; height: 100%; object-fit: cover; filter: brightness(1.2);">
+                            <source src="videos/IMG_6480.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="slide-content">
+                        <div class="p2-header-container">
+                            <div class="p2-top-banner transparent">
+                                <div class="p2-kw-wrapper">
+                                    <span class="p1-kw-box">姿勢</span><span class="p1-x">×</span>
+                                    <span class="p1-kw-box">美容</span><span class="p1-x">×</span>
+                                    <span class="p1-kw-box">自律神経</span><span class="p1-text-small">ケア</span>
+                                </div>
+                            </div>
+                            <div class="p2-sub-banner">
+                                <span style="color: #B08D55;">根本改善の専門院</span>として話題
+                            </div>
+                        </div>
+                        <div class="p2-circle-container">
+                            <div class="p2-circle">
+                                <span class="p2-circle-label">累計施術実績</span>
+                                <span class="p2-circle-num">1<span class="p2-unit">万人以上</span></span>
+                            </div>
+                            <div class="p2-circle">
+                                <span class="p2-circle-label">Google口コミ</span>
+                                <span class="p2-circle-num">4.7<span class="p2-unit">点以上</span></span>
+                            </div>
+                            <div class="p2-circle">
+                                <span class="p2-circle-label">天王寺駅</span>
+                                <span class="p2-circle-num"><span class="p2-unit">徒歩</span>3<span
+                                        class="p2-unit">分</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 3: Closing 1 -->
+                <div class="swiper-slide page-3">
+                    <div class="slide-background"></div>
+                    <div class="slide-content page-3-content">
+                        <div class="p3-ribbon-gold">このページからのご予約</div>
+                        <div class="p3-course-box">
+                            <div class="p3-course-header" style="flex-direction: column; gap: 5px;">
+                                <div class="p3-course-badge"
+                                    style="font-size: 1.2rem; background: #c62828; color: white; padding: 2px 10px; border-radius: 4px; display: inline-block;">
+                                    初回限定</div>
+                                <div class="p3-course-name"
+                                    style="font-size: 1.4rem; font-weight: bold; margin-top: 5px;">
+                                    全身整体・姿勢矯正コース 等</div>
+                            </div>
+                            <div class="p3-photo-grid">
+                                <div class="p3-photo-item">
+                                    <img src="images/counseling.jpg" alt="根本原因診断">
+                                    <span class="p3-caption">根本原因<br>診断</span>
+                                </div>
+                                <div class="p3-photo-item">
+                                    <img src="images/flow_treatment_new.jpg" alt="整体施術">
+                                    <span class="p3-caption">整体施術</span>
+                                </div>
+                                <div class="p3-photo-item">
+                                    <img src="images/after_support.jpg" alt="アフターサポート">
+                                    <span class="p3-caption"
+                                        style="font-size: 0.65rem; line-height: 1.8;">変化確認<br>セルフケア提案</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p3-lead-wrapper">
+                            <div class="p3-lead-text">マッサージいらずの身体へ</div>
+                            <div class="p3-lead-sub">＼ <span class="p3-highlight-red">初回限定</span>の<span
+                                    class="p3-highlight-red">特別価格</span> ♪ ／</div>
+                        </div>
+                        <div class="p3-price-box">
+                            <div class="p3-price-row-upper">
+                                <span class="p3-price-label">通常価格</span>
+                                <span class="p3-price-old">15,400円</span>
+                                <span class="p3-triangle-down">▼</span>
+                            </div>
+                            <div class="p3-price-row-main">
+                                <div class="p3-discount-badge">初回限定<br><span style="font-size: 1.2em;"
+                                        id="p3-discount-val">92</span>%OFF</div>
+                                <div class="p3-price-main"><span class="price-val-3300">1,100</span><span
+                                        class="p3-unit-main">円</span><span class="p3-tax">(税込)</span></div>
+                            </div>
+                        </div>
+                        <div class="p3-bottom-link">
+                            <span class="p3-arrow-down"></span> <span class="p3-link-text">特別価格で今すぐ予約する</span> <span
+                                class="p3-arrow-down"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 4: Problem -->
+                <div class="swiper-slide page-4">
+                    <div class="slide-background">
+                        <img src="images/page4_bg_new.png" alt="Background"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="slide-content">
+                        <h2 class="v-cut-header">こんな <span style="color: #B08D55;">お悩み</span><br>ありませんか？</h2>
+                        <div class="problem-bubbles">
+                            <div class="bubble b1">
+                                <div>ショーウインドウに<br>映る自分の<br><span style="color: #B08D55;">「猫背」</span>に<br>ガッカリする…</div>
+                            </div>
+                            <div class="bubble b3">
+                                <div><span style="color: #B08D55; font-size: 1.1em;">「疲れてる？」</span><br>と聞かれることが<br>増えた
+                                </div>
+                            </div>
+                            <div class="bubble b4">
+                                <div>マッサージに<br>行っても<br>翌日には<br><span
+                                        style="color: #B08D55; font-size: 1.1em;">体が重い</span>
+                                </div>
+                            </div>
+                            <div class="bubble b5">
+                                <div><span
+                                        style="color: #B08D55; font-size: 1.1em;">呼吸が浅く、</span><br>常に何かに<br>追われている<br>気がする
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 5: Solution -->
+                <div class="swiper-slide page-5">
+                    <div class="slide-background">
+                        <img src="images/page3_bg.png" alt="Background"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="slide-content">
+                        <h2 class="solution-header">姿勢・不調 のお悩み解決は<br>ReLUMI（リルミ）にお任せください。</h2>
+                        <div class="photo-grid-4">
+                            <div class="p-item">
+                                <img src="images/flow_treatment_new.jpg" alt="全身整体">
+                                <span class="p5-label">全身整体</span>
+                            </div>
+                            <div class="p-item">
+                                <img src="images/kotsuban_new.jpg" alt="骨盤矯正">
+                                <span class="p5-label">骨盤矯正</span>
+                            </div>
+                            <div class="p-item">
+                                <img src="images/kenkoukotsu.jpg" alt="肩甲骨はがし">
+                                <span class="p5-label">肩甲骨はがし</span>
+                            </div>
+                            <div class="p-item">
+                                <img src="images/kogao_kyosei.jpg" alt="小顔矯正">
+                                <span class="p5-label">小顔矯正</span>
+                            </div>
+                        </div>
+                        <div class="solution-arrow"></div>
+                        <div class="solution-desc">
+                            <span class="highlight-distortion">歪み</span>、<span class="highlight-disorder">不調</span>
+                            <span style="font-size: 1.3rem; font-weight: bold;">の原因を特定し、<br><span
+                                    style="color: #B08D55;">姿勢改善</span>や<span
+                                    style="color: #B08D55;">根本改善</span>を目指します。</span>
+                        </div>
+                        <div class="solution-final">
+                            マッサージ通いからの卒業へ！
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 6: Evidence (Shoulder) -->
+                <div class="swiper-slide page-6">
+                    <div class="slide-background">
+                        <img src="images/page3_bg.png" alt="Background"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="slide-content">
+                        <div class="evidence-header" style="font-size: 1.1rem; margin-bottom: 5px; line-height: 1.3;">
+                            ＼ こんなにも変わる！！ ／<br>ReLUMI に通うお客様の<br>ビフォー / アフター
+                        </div>
+                        <div class="ba-container" style="margin: 5px auto;">
+                            <div class="ba-item"><img src="images/page6_after_new.jpg" alt="Before"></div>
+                            <div class="green-arrow"></div>
+                            <div class="ba-item"><img src="images/page6_before_new.jpg" alt="After"
+                                    class="mekuri-target">
+                            </div>
+                        </div>
+                        <div class="evidence-desc"
+                            style="font-size: 0.8rem; margin-top: 2px; margin-bottom: 5px; line-height: 1.3;">
+                            猫背・巻き肩 が解消し<br>
+                            <span class="highlight-pink">見た目 -3kg の印象へ。</span>
+                        </div>
+                        <div class="ba-container" style="margin: 5px auto;">
+                            <div class="ba-item"><img src="images/page6_before_2.png" alt="Before"></div>
+                            <div class="green-arrow"></div>
+                            <div class="ba-item"><img src="images/page6_after_2.png" alt="After" class="mekuri-target">
+                            </div>
+                        </div>
+                        <div class="evidence-desc" style="font-size: 0.8rem; margin-top: 2px; line-height: 1.3;">
+                            首の傾きが整い、<br>
+                            <span class="highlight-pink">美しい姿勢へ改善。</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 7: Evidence 2 -->
+                <div class="swiper-slide page-7">
+                    <div class="slide-background">
+                        <img src="images/page3_bg.png" alt="Background"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="slide-content" style="padding-top: 8px;">
+                        <div class="evidence-header" style="font-size: 1.0rem; margin-bottom: 5px; line-height: 1.3;">
+                            ＼ こんなにも変わる！！ ／<br>ReLUMI に通うお客様の<br>ビフォー / アフター
+                        </div>
+                        <div class="ba-container" style="margin: 3px auto; width: 92%;">
+                            <div class="ba-item"><img src="images/page7_before_new.jpg" alt="Before"></div>
+                            <div class="green-arrow"></div>
+                            <div class="ba-item"><img src="images/page7_after_new.jpg" alt="After"
+                                    class="mekuri-target">
+                            </div>
+                        </div>
+                        <div class="evidence-desc"
+                            style="font-size: 0.75rem; margin-top: 2px; margin-bottom: 5px; line-height: 1.2;">
+                            ガチガチの背中も<br>
+                            <span class="highlight-pink">スッキリ美姿勢に。</span>
+                        </div>
+                        <div class="ba-container" style="margin: 3px auto; width: 92%;">
+                            <div class="ba-item"><img src="images/page7_before_2.png" alt="Before"></div>
+                            <div class="green-arrow"></div>
+                            <div class="ba-item"><img src="images/page7_after_2.png" alt="After" class="mekuri-target">
+                            </div>
+                        </div>
+                        <div class="evidence-desc" style="font-size: 0.75rem; margin-top: 2px; line-height: 1.2;">
+                            可動域が広がり、<br>
+                            <span class="highlight-pink">身体が驚くほど軽く。</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 8: Education -->
+                <div class="swiper-slide page-8">
+                    <div class="slide-background" style="background: #f5f5f5;"></div>
+                    <div class="slide-content">
+                        <h2 class="edu-header">継続施術で<br>もっと整う！！ もう戻らない！！</h2>
+                        <div class="edu-sub">継続して施術を行うと・・・</div>
+                        <div class="edu-diagram" style="padding: 10px; margin-bottom: 10px;">
+                            <div class="brain-memory-box"
+                                style="font-size: 0.85rem; white-space: nowrap; margin-bottom: 0;">
+                                脳が「正しい姿勢」を記憶！一生モノの美姿勢へ！！
+                            </div>
+                        </div>
+                        <img src="images/page8_insert.png" alt="Brain Memory Diagram"
+                            style="width: 91%; border-radius: 5px; border: 1px solid #ccc; margin-bottom: 10px;">
+                        <div class="edu-text">
+                            長年の<strong>「姿勢の癖」や「骨の歪み」</strong>は、<br>
+                            身体が形状を記憶しているため、<br>
+                            1度の施術だけでは、徐々に元の状態に戻ってしまいます。
+                        </div>
+                        <div class="edu-bottom">
+                            まずは3ヶ月、<br>
+                            脳と身体に<strong>「正しい位置」を定着させることで<br>
+                                本当の意味での「マッサージいらずの身体」</strong><br>
+                            が手に入ります。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 9: Anxiety -->
+                <div class="swiper-slide page-9">
+                    <div class="slide-background"></div>
+                    <div class="p9-container">
+                        <div class="p9-triangle-top">
+                            でも
+                        </div>
+                        <div class="p9-handwriting">
+                            本格的な美容整体、受けてみたいけど
+                        </div>
+                        <div class="p9-bubble-right">
+                            「続けるのって<br>結構ハードル高いかも…。」
+                        </div>
+                        <div class="p9-box-black">
+                            整体ってなんか痛そう、怖いかも
+                        </div>
+                        <div class="p9-bottom-area">
+                            <div class="p9-arrow-row">
+                                <div class="p9-arrow-icon">↓</div>
+                            </div>
+                            <div class="p9-bottom-text">
+                                ReLUMI（リルミ）は<br>
+                                <span class="p9-bottom-highlight">選ばれ続ける理由</span> があります！
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 11: Reason 2 -->
+                <div class="swiper-slide page-11">
+                    <div class="slide-background"></div>
+                    <div class="slide-content">
+                        <div class="point-header-row">
+                            <div class="point-badge">
+                                <span class="badge-text">POINT</span>
+                                <span class="badge-num">1</span>
+                            </div>
+                            <h3 class="reason-title">ボキボキしない！<br>深層をゆるめる本格施術</h3>
+                        </div>
+                        <div class="orange-box">
+                            <span class="p11-line-1">解剖学を熟知した施術者が責任をもって施術を行い</span><br>
+                            <span class="p11-line-others">整体にありがちな「ボキボキ」は一掃しつつ、</span><br>
+                            <span class="p11-line-others">骨のキワまで深くアプローチし、根本から整えます。</span>
+                        </div>
+                        <img src="images/concept.jpg" alt="Technique" class="reason-img" style="width: 85%;">
+                    </div>
+                </div>
+
+                <!-- Page 12: Reason 3 -->
+                <div class="swiper-slide page-12">
+                    <div class="slide-background"></div>
+                    <div class="slide-content">
+                        <div class="point-header-row">
+                            <div class="point-badge">
+                                <span class="badge-text">POINT</span>
+                                <span class="badge-num">2</span>
+                            </div>
+                            <h3 class="reason-title">整体 骨盤 小顔を組み合わせた<br>あなただけのオーダーメイド施術</h3>
+                        </div>
+                        <div class="orange-box">
+                            不調の原因を特定し、毎回変わるお身体の状態やお悩みに合わせて施術を行います。<br>
+                            根本原因を理解したうえで施術をするので、終わりのないマッサージとは違い、疲れにくい身体を作ります。<br>
+                            不調を取り除きながら、姿勢も整うことで全身のシルエットを美しくデザインします。
+                        </div>
+                        <div class="photo-grid-4" style="margin-top: 10px;">
+                            <div class="p-item">
+                                <img src="images/flow_treatment_new.jpg" alt="全身整体">
+                                <span class="p5-label">全身整体</span>
+                            </div>
+                            <div class="p-item">
+                                <img src="images/kotsuban_new.jpg" alt="骨盤矯正">
+                                <span class="p5-label">骨盤矯正</span>
+                            </div>
+                            <div class="p-item">
+                                <img src="images/kenkoukotsu.jpg" alt="肩甲骨はがし">
+                                <span class="p5-label">肩甲骨はがし</span>
+                            </div>
+                            <div class="p-item">
+                                <img src="images/kogao_kyosei.jpg" alt="小顔矯正">
+                                <span class="p5-label">小顔矯正</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 13: Reason 4 -->
+                <div class="swiper-slide page-13">
+                    <div class="slide-background"></div>
+                    <div class="slide-content">
+                        <div class="point-header-row">
+                            <div class="point-badge">
+                                <span class="badge-text">POINT</span>
+                                <span class="badge-num">3</span>
+                            </div>
+                            <h3 class="reason-title">短時間 で 全身スッキリ！！<br>忙しいあなたに最適</h3>
+                        </div>
+                        <div class="catch-on-photo">たった1回でこの変化！！</div>
+                        <div class="ba-container">
+                            <div class="ba-item"><img src="images/page13_before.jpg" alt="Before"></div>
+                            <div class="green-arrow"></div>
+                            <div class="ba-item"><img src="images/page13_after.jpg" alt="After"
+                                    style="filter:brightness(1.1)"></div>
+                        </div>
+                        <div class="orange-box">
+                            仕事や家事で忙しい毎日でも大丈夫。<br>
+                            ReLUMIの技術は<strong>「即効性」</strong>が自慢です。<br>
+                            ダラダラ時間をかけるのではなく、<br>
+                            短時間で骨格の歪みをリセット。<br>
+                            施術を受けたその日から、<br>
+                            身体の軽さと 見た目の変化 を実感いただけます。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 14: Review 1 -->
+                <div class="swiper-slide page-14">
+                    <div class="slide-background"></div>
+                    <div class="slide-content">
+                        <div class="review-stats-container">
+                            <div class="stat-item">
+                                <div class="stat-circle">
+                                    <div class="stat-label">リピート率</div>
+                                    <div class="stat-value">90<span class="stat-unit">%</span><span
+                                            class="stat-sub">超</span></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-circle">
+                                    <div class="stat-label">Google評価</div>
+                                    <div class="stat-value">4.8<span class="stat-unit">点</span></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-circle">
+                                    <div class="stat-label">口コミ数</div>
+                                    <div class="stat-value">100<span class="stat-unit">件</span><span
+                                            class="stat-sub">以上</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="review-lead">ReLUMI（リルミ）はこれまでに<br>たくさんの感動の声 をいただいています。</div>
+                        <div class="ba-container">
+                            <div class="ba-item"><img src="images/page14_before.jpg" alt="Before"></div>
+                            <div class="green-arrow"></div>
+                            <div class="ba-item"><img src="images/page14_after.jpg" alt="After" class="mekuri-target">
+                            </div>
+                        </div>
+                        <div class="review-box card-style">
+                            <div class="stars">★★★★★</div>
+                            <div class="review-title">「マッサージ卒業できました！！」</div>
+                            <div class="review-body">
+                                長年マッサージに通っても治らなかった肩こりが、<br>
+                                姿勢を整えただけで嘘のように軽くなりました。<br>
+                                「もっと早く来ればよかった！」<br>
+                                周りからも「痩せた？」と聞かれて大満足です。
+                            </div>
+                            <div class="review-name">30代女性 / 会社員 様</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 15: Review 2 -->
+                <div class="swiper-slide page-15">
+                    <div class="slide-background"></div>
+                    <div class="slide-content">
+                        <div class="review-stats-container">
+                            <div class="stat-item">
+                                <div class="stat-circle">
+                                    <div class="stat-label">リピート率</div>
+                                    <div class="stat-value">90<span class="stat-unit">%</span><span
+                                            class="stat-sub">超</span></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-circle">
+                                    <div class="stat-label">Google評価</div>
+                                    <div class="stat-value">4.8<span class="stat-unit">点</span></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-circle">
+                                    <div class="stat-label">口コミ数</div>
+                                    <div class="stat-value">100<span class="stat-unit">件</span><span
+                                            class="stat-sub">以上</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="review-lead">お試しでも効果歴然！！<br>「写真写りが劇的に変わりました」</div>
+                        <div class="ba-container">
+                            <div class="ba-item"><img src="images/page15_before.jpg" alt="Before"></div>
+                            <div class="green-arrow"></div>
+                            <div class="ba-item"><img src="images/page15_after.jpg" alt="After" class="mekuri-target">
+                            </div>
+                        </div>
+                        <div class="review-box card-style">
+                            <div class="stars">★★★★★</div>
+                            <div class="review-title">「大事な予定の前に駆け込みました！！」</div>
+                            <div class="review-body">
+                                初めての美容整体でしたが、1回で顔のむくみが取れて<br>
+                                フェイスラインがくっきり！！<br>
+                                友人の結婚式の写真写りが全然違って感動しました✨<br>
+                                痛みもなく、寝てしまうほど気持ちよかったです。
+                            </div>
+                            <div class="review-name">20代女性 Aさん / イベント前利用</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 16: Review 3 -->
+                <div class="swiper-slide page-16">
+                    <div class="slide-background"></div>
+                    <div class="slide-content">
+                        <div class="review-stats-container">
+                            <div class="stat-item">
+                                <div class="stat-circle">
+                                    <div class="stat-label">リピート率</div>
+                                    <div class="stat-value">90<span class="stat-unit">%</span><span
+                                            class="stat-sub">超</span></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-circle">
+                                    <div class="stat-label">Google評価</div>
+                                    <div class="stat-value">4.8<span class="stat-unit">点</span></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-circle">
+                                    <div class="stat-label">口コミ数</div>
+                                    <div class="stat-value">100<span class="stat-unit">件</span><span
+                                            class="stat-sub">以上</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="review-lead">
+                            ReLUMI（リルミ）はこれまでに<br>たくさんの感動の声 をいただいています。
+                        </div>
+                        <div class="ba-container">
+                            <div class="ba-item"><img src="images/page16_before.jpg" alt="Before"></div>
+                            <div class="green-arrow"></div>
+                            <div class="ba-item"><img src="images/page16_after.jpg" alt="After" class="mekuri-target">
+                            </div>
+                        </div>
+                        <div class="review-box card-style">
+                            <div class="stars">★★★★★</div>
+                            <div class="review-title">
+                                「疲れた体が芯から癒やされました」
+                            </div>
+                            <div class="review-body">
+                                デスクワークで首も肩もガチガチでしたが、<br>
+                                丁寧な説明と施術で身体が驚くほど軽くなりました。<br>
+                                ただ揉むだけでなく、原因をしっかり治してくれるので<br>
+                                「ここなら任せられる」と感じました。
+                            </div>
+                            <div class="review-name">40代女性 Mさん / デスクワーク</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 17: Atmosphere -->
+                <div class="swiper-slide page-17">
+                    <div class="slide-background" style="background: #f5f5f5;"></div>
+                    <div class="slide-content">
+                        <div class="atmosphere-header">
+                            「整体院」とは思えない<br>清潔感あふれる 癒やしの空間
+                        </div>
+                        <div class="gold-bar-simple">
+                            心も身体もリラックスしてお過ごしください
+                        </div>
+                        <div class="atmosphere-photo-container">
+                            <video src="videos/shop.mov" loop muted playsinline preload="none" id="p17-video"></video>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 18: Anxiety Release -->
+                <div class="swiper-slide page-18">
+                    <div class="slide-background"></div>
+                    <div class="slide-content">
+                        <div class="triangle-down-bubble">でも！！</div>
+                        <div class="anxiety-grid">
+                            <div class="jagged-bubble">「ボキボキされそうで<br>怖いかも…。」</div>
+                            <div class="jagged-bubble">「本当に1回で<br>効果があるの？？」</div>
+                            <div class="jagged-bubble">「着替えとか準備が<br>面倒だな…。」</div>
+                        </div>
+                        <div class="relief-text-large">
+                            という方も<br>
+                            <div class="relief-arrow-container">
+                                <div class="relief-arrow"></div>
+                                <span class="text-gold-shadow">ご安心ください！！</span>
+                                <div class="relief-arrow"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 19: Offer -->
+                <div class="swiper-slide page-19">
+                    <div class="slide-background"></div>
+                    <div class="slide-content p19-container">
+                        <div class="img-container p19-img-container">
+                            <img src="images/page19_content_1100.png" alt="Special Offer" id="p19-img"
+                                style="width:100%; height:auto; display:block; margin-bottom: 20px;">
+                        </div>
+                        <div class="final-link">
+                            <div class="final-btn-shiny">特別価格で今すぐ予約する</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 20: Flow 1 -->
+                <div class="swiper-slide page-20">
+                    <div class="slide-background"></div>
+                    <div class="slide-content">
+                        <div class="flow-bar">施術の流れ</div>
+                        <div class="flow-step-num"><span class="step-circle">01</span>カウンセリング・姿勢分析</div>
+                        <video src="videos/IMG_5033.mp4" loop muted playsinline webkit-playsinline preload="none"
+                            class="flow-img"
+                            style="border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); width: 90%; margin: 10px auto; display: block; filter: brightness(1.0);"></video>
+                        <div class="flow-text">
+                            ご来店後、シートにご記入いただき、<br>
+                            現在のお悩み（痛みや体型の気になる点）を<br>
+                            詳しくヒアリングいたします。<br>
+                            さらに、鏡の前での姿勢チェック や 可動域検査 で<br>
+                            ご自身では気づかない<strong>「歪みの原因」</strong>を特定し、<br>
+                            あなただけの改善プランをご説明します。
+                        </div>
+                        <div class="flow-nav">
+                            <span class="active">01 カウンセリング</span> ▶ 02 ▶ 03
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 21: Flow 2 -->
+                <div class="swiper-slide page-21">
+                    <div class="slide-background"></div>
+                    <div class="slide-content">
+                        <div class="flow-bar">施術の流れ</div>
+                        <div class="flow-step-num"><span class="step-circle">02</span>全身整体・骨盤矯正</div>
+                        <video src="videos/IMG_6467.mp4" loop muted playsinline webkit-playsinline preload="none"
+                            class="flow-img"
+                            style="border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); width: 90%; margin: 10px auto; display: block; filter: brightness(1.2);"></video>
+                        <div class="flow-text">
+                            不調の原因である「骨盤の歪み」や<br>
+                            深層の「筋肉の癒着」にアプローチします。<br>
+                            ReLUMI独自の<strong>「骨膜リリース」</strong>で深部まで緩め、<br>
+                            ボキボキしない 心地よい手技 で<br>
+                            全身のバランスを正しい位置へ整えていきます。
+                        </div>
+                        <div class="flow-nav">
+                            01 ▶ <span class="active">02 施術</span> ▶ 03
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 22: Flow 3 -->
+                <div class="swiper-slide page-22">
+                    <div class="slide-background"></div>
+                    <div class="slide-content">
+                        <div class="flow-bar">施術の流れ</div>
+                        <div class="flow-step-num"><span class="step-circle">03</span>効果確認・セルフケア</div>
+                        <video src="videos/IMG_5987.mp4" loop muted playsinline webkit-playsinline preload="none"
+                            class="flow-img"
+                            style="border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); width: 90%; margin: 10px auto; display: block; filter: brightness(1.2);"></video>
+                        <div class="flow-text">
+                            施術後、鏡や写真でビフォーアフターを確認。<br>
+                            「背中が伸びた！」「顔が小さい！」<br>
+                            という感動を共有します。<br>
+                            効果を長持ちさせるための日常ケアや、<br>
+                            最適な通院ペースもご提案いたします。
+                        </div>
+                        <div class="flow-nav">
+                            01 ▶ 02 ▶ <span class="active">03 アフターケア</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 23: Reservation 1 -->
+                <div class="swiper-slide page-23">
+                    <div class="slide-background"></div>
+                    <div class="slide-content">
+                        <div class="p23-header">
+                            予約はたったの <span style="color:#fff176; text-decoration:underline;">60秒</span> で完了します
+                        </div>
+
+                        <div class="p23-flex-container">
+                            <div class="p23-video-frame">
+                                <video src="videos/23.mp4" loop muted playsinline webkit-playsinline preload="none"
+                                    class="p23-video"></video>
+                            </div>
+                            <div class="p23-step-bubble">
+                                <div class="p23-step-item">
+                                    お近くの<br><span class="p23-step-highlight">店舗</span>を選択
+                                </div>
+                                <div class="p23-arrow-down">▼</div>
+                                <div class="p23-step-item">
+                                    <span class="p23-step-highlight">スタッフ</span>を指名<br><span
+                                        style="font-size:0.7rem; font-weight:normal;">(指名なしでもOK!)</span>
+                                </div>
+                                <div class="p23-arrow-down">▼</div>
+                                <div class="p23-step-item">
+                                    <span class="p23-step-highlight">メールアドレス</span>で<br>会員登録
+                                </div>
+                                <div class="p23-arrow-down">▼</div>
+                                <div class="p23-step-item">
+                                    <span class="p23-step-highlight" style="color:#e91e63;">予約完了♪</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p23-bottom-text">
+                            <span class="highlight">初回コース</span>のご予約はこちら
+                        </div>
+                        <div class="p23-big-arrows">
+                            ⬇⬇⬇
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 24: Final Offer -->
+                <div class="swiper-slide page-24">
+                    <div class="slide-background"></div>
+                    <div class="slide-content">
+                        <img src="images/page24_content_1100.png" alt="Final Special Offer"
+                            style="width:100%; height:auto; display:block; margin-bottom: 20px;">
+                        <div class="final-link final-cta-section">
+                            <p>▼ ▼ ▼</p>
+                            <div class="final-btn-shiny">特別価格で今すぐ予約する</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 25: FAQ -->
+                <div class="swiper-slide page-25">
+                    <div class="slide-background"></div>
+                    <div class="slide-content">
+                        <div class="page-25-content-wrapper" style="display: block; width: 100%; position: relative;">
+                            <h2 class="v-cut-header"
+                                style="margin-top:0px; margin-bottom: 40px; position: relative; z-index: 20; display: block;">
+                                よくある<span style="color: #B08D55;">ご質問</span></h2>
+                            <div class="faq-container"
+                                style="width: 95%; margin: 0 auto; text-align: left; position: relative; z-index: 20; display: block;">
+                                <div class="faq-item"
+                                    style="margin-bottom: 15px; background: transparent; padding: 5px 0px; border-bottom: 1px dashed rgba(255,255,255,0.7);">
+                                    <div class="faq-q"
+                                        style="font-weight: bold; color: #B08D55; margin-bottom: 8px; line-height:1.2; font-size: 1.0rem;">
+                                        【Q1】施術は痛くないですか？？</div>
+                                    <div class="faq-a" style="font-size: 0.85rem; line-height: 1.4; color: #333;">
+                                        A. 痛みはほとんどありません。<br>
+                                        ReLUMIの施術は、バキバキ・ボキボキしないソフトな矯正です。<br>
+                                        硬い筋肉は痛い感覚もあるかもしれませんが、「イタ気持ちいい」「すごくよく効いてる」と言っていただける方が多いです。
+                                    </div>
+                                </div>
+                                <div class="faq-item"
+                                    style="margin-bottom: 15px; background: transparent; padding: 5px 0px; border-bottom: 1px dashed rgba(255,255,255,0.7);">
+                                    <div class="faq-q"
+                                        style="font-weight: bold; color: #B08D55; margin-bottom: 8px; line-height:1.2; font-size: 1.0rem;">
+                                        【Q2】何回くらい通うと効果が出ますか？？</div>
+                                    <div class="faq-a" style="font-size: 0.85rem; line-height: 1.4; color: #333;">
+                                        A. 個人差はありますが、長年の姿勢の癖をリセットするため、最初は「週1回〜週に1回」のペースをお勧めしています。<br>
+                                        身体が良い状態を記憶してからは、「月1回」のメンテナンスでキープできるようになります。
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Footer 2-Column Grid -->
+                            <div class="p25-footer-grid"
+                                style="display: flex; justify-content: space-between; align-items: flex-end; width: 95%; margin: 20px auto 0 auto; padding-bottom: 300px;">
+                                <!-- Left: Map (Square) -->
+                                <div class="map-column" style="width: 48%; aspect-ratio: 1/1; position: relative;">
+                                    <iframe
+                                        src="https://maps.google.com/maps?q=%E7%BE%8E%E5%AE%B9%E6%95%B4%E4%BD%93ReLUMI%20%E5%A4%A7%E9%98%AA&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                                        width="100%" height="100%"
+                                        style="border:0; border-radius: 5px; width: 100%; height: 100%; display: block;"
+                                        allowfullscreen="" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                </div>
+                                <!-- Right: Shop Info (Square) -->
+                                <div class="info-column"
+                                    style="width: 48%; aspect-ratio: 1/1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: none; border-radius: 5px; padding: 2px; box-sizing: border-box; gap: 3px;">
+                                    <div
+                                        style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%;">
+                                        <img src="images/logo_square.jpg" alt="ReLUMI Logo"
+                                            style="width: 80%; height: auto; display: block; object-fit: contain; margin-bottom: 5px;">
+                                        <div class="p25-address"
+                                            style="font-size: 0.35rem; font-weight: normal; line-height: 1.3; color: #333;">
+                                            大阪市阿倍野区阿倍野筋<br>
+                                            1-5-31 アポロビル7F
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+
+        <!-- Footer Button -->
+        <a href="https://l.salons.jp/reservations/create?shopId=9f9d6fe1-f322-4a07-8e58-96545ea62701&menuId=RSV0017"
+            id="sticky-footer" target="_blank" class="fixed-footer-btn">
+            <div class="btn-shine"></div>
+            <div class="footer-sub-text">スマホで１分で予約完了！</div>
+            <div class="footer-main-text"
+                style="display: flex; align-items: center; justify-content: center; margin-left: 15px;">
+                今すぐ予約する <span class="footer-arrow"></span>
+            </div>
+            <div class="footer-price-small">初回限定<br><span class="price-val-3300">1,100</span>円</div>
+            <img src="images/logo_square.jpg" alt="Logo"
+                style="position: absolute; right: 40px; top: 50%; transform: translateY(-50%); height: 55px; width: auto; border-radius: 2px;">
+        </a>
+
+        <!-- Swipe LP Scripts -->
+        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+        <script>
+            var swiper; // Global variable
+            window.initSwipeLP = function () {
+                if (swiper) return; // Prevent double init
+                swiper = new Swiper(".mySwiper", {
+                    direction: "vertical",
+                    effect: "slide",
+                    observer: true,
+                    observeParents: true,
+                    pagination: { el: ".swiper-pagination", clickable: true },
+                    mousewheel: true,
+                    threshold: 10,
+                    on: {
+                        transitionEnd: function () {
+                            // 1. Pause ALL videos first
+                            document.querySelectorAll('video').forEach(function (v) {
+                                v.pause();
+                            });
+
+                            // 2. Play Active Slide Video
+                            var activeSlide = this.slides[this.activeIndex];
+                            var video = activeSlide.querySelector('video');
+                            if (video) {
+                                if (video.getAttribute('preload') === 'none') {
+                                    video.setAttribute('preload', 'auto');
+                                    video.load();
+                                }
+                                video.muted = true;
+                                video.currentTime = 0;
+                                var p = video.play();
+                                if (p !== undefined) {
+                                    p.catch(function (e) {
+                                        console.log('Swiper Play Error (Retrying load):', e);
+                                        if (video.getAttribute('preload') === 'none') {
+                                            video.setAttribute('preload', 'auto');
+                                        }
+                                        video.load();
+                                        video.play().catch(e2 => console.log('Retry failed:', e2));
+                                    });
+                                }
+                            }
+
+                            // 3. Preload Next Slide Video (Lazy Load)
+                            if (this.slides[this.activeIndex + 1]) {
+                                var nextVideo = this.slides[this.activeIndex + 1].querySelector('video');
+                                if (nextVideo && nextVideo.getAttribute('preload') === 'none') {
+                                    nextVideo.setAttribute('preload', 'auto');
+                                    nextVideo.load();
+                                    nextVideo.pause();
+                                }
+                            }
+                        },
+                        slideChange: function () {
+                            // Virtual Page View for GTM
+                            if (typeof dataLayer !== 'undefined') {
+                                var pageNum = this.activeIndex + 1;
+                                dataLayer.push({
+                                    'event': 'virtual_page_view',
+                                    'page_path': '/slide-' + ('00' + pageNum).slice(-2),
+                                    'page_title': 'Slide ' + pageNum
+                                });
+                            }
+
+                            // Mekuri (Flip) Animation Trigger
+                            var activeSlide = this.slides[this.activeIndex];
+                            document.querySelectorAll('.mekuri-target').forEach(function (el) {
+                                el.classList.remove('mekuri-active');
+                                el.style.opacity = '0';
+                            });
+                            var targets = activeSlide.querySelectorAll('.mekuri-target');
+                            if (targets.length > 0) {
+                                setTimeout(function () {
+                                    targets.forEach(function (target) {
+                                        target.classList.add('mekuri-active');
+                                    });
+                                }, 200);
+                            }
+                        }
+                    }
+                });
+            };
+
+            // CTA Click Tracking
+            document.querySelector('.fixed-footer-btn').addEventListener('click', function () {
+                var pageNum = 1;
+                if (swiper) {
+                    pageNum = swiper.activeIndex + 1;
+                }
+                if (typeof dataLayer !== 'undefined') {
+                    dataLayer.push({
+                        'event': 'cta_click',
+                        'page_number': pageNum,
+                        'page_location': '/slide-' + ('00' + pageNum).slice(-2)
+                    });
+                }
+                var ctaBtn = this;
+                var currentHref = ctaBtn.getAttribute('href');
+                if (currentHref && currentHref.indexOf('ref_page=') === -1) {
+                    var separator = currentHref.indexOf('?') !== -1 ? '&' : '?';
+                    var newHref = currentHref + separator + 'ref_page=' + pageNum;
+                    ctaBtn.setAttribute('href', newHref);
+                }
+            });
+        </script>
+        <script>
+            // Page 1 Loading Optimization (Priority & Delay)
+            document.addEventListener('DOMContentLoaded', function () {
+                // 1. Only prioritize Page 1 video initially
+                var page1Video = document.querySelector('.page-1 video');
+                if (page1Video) {
+                    if (page1Video.paused) {
+                        page1Video.muted = true;
+                        page1Video.play().catch(e => console.log('Page 1 autoplay failed:', e));
+                    }
+                }
+                // 2. Delayed Preload for Page 2
+                setTimeout(function () {
+                    var page2Video = document.getElementById('p2-video');
+                    if (page2Video) {
+                        page2Video.setAttribute('preload', 'auto');
+                    }
+                }, 1000);
+
+                // Interaction Fallback
+                function onInteraction() {
+                    var activeSlide = document.querySelector('.swiper-slide-active');
+                    if (activeSlide) {
+                        var v = activeSlide.querySelector('video');
+                        if (v && v.paused) {
+                            v.muted = true;
+                            v.play().catch(e => console.log('Interaction play failed:', e));
+                        }
+                    }
+                    document.removeEventListener('touchstart', onInteraction);
+                    document.removeEventListener('click', onInteraction);
+                }
+                document.addEventListener('touchstart', onInteraction, { passive: true });
+                document.addEventListener('click', onInteraction);
+            });
+
+            // FIX: Handle Browser Back (BFCache)
+            window.addEventListener('pageshow', function (event) {
+                if (typeof swiper !== 'undefined' && swiper) {
+                    swiper.update();
+                    setTimeout(function () {
+                        swiper.update();
+                        var p25 = document.querySelector('.page-25 .slide-content');
+                        if (p25) {
+                            p25.style.display = 'block';
+                            p25.style.opacity = '1';
+                            p25.style.visibility = 'visible';
+                        }
+                    }, 100);
+                }
+            });
+
+            // Extra safeguard for Page 25
+            if (typeof swiper !== 'undefined') {
+                swiper.on('slideChange', function () {
+                    var activeIndex = swiper.activeIndex;
+                    if (activeIndex === 24) { // Page 25
+                        var p25 = document.querySelector('.page-25 .slide-content');
+                        if (p25) {
+                            p25.style.display = 'block';
+                            p25.style.visibility = 'visible';
+                            p25.offsetHeight;
+                        }
+                    }
+                });
+            }
+        </script>
+    </div>
+
+    <!-- Question LP Scripts (Modified) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        (function () {
+            "use strict";
+
+            var REDIRECT_AFTER_MS = 15000;
+            var VIDEOS = [
+                "question/assets/video/bg1.mp4",
+                "question/assets/video/bg2.mp4",
+                "question/assets/video/bg3.mp4",
+                "question/assets/video/bg4.mp4",
+            ];
+            var FINAL_IMAGE = "question/assets/img/last-image.png";
+
+            const pool = new Map();
+            function warmUpVideos(urls) {
+                urls.forEach((url) => {
+                    if (pool.has(url)) return;
+                    const v = document.createElement("video");
+                    v.preload = "auto";
+                    v.muted = true;
+                    v.playsInline = true;
+                    v.setAttribute("playsinline", "");
+                    v.setAttribute("webkit-playsinline", "");
+                    v.setAttribute("muted", "");
+                    v.src = url;
+                    v.style.display = "none";
+                    document.body.appendChild(v);
+                    try { v.load(); } catch (_) { }
+                    pool.set(url, v);
+                });
+            }
+
+            function showVideo(url, bgEl, posterUrl) {
+                const v = document.getElementById("mainVideo");
+                const posterImg = document.querySelector("#bg img");
+                if (posterImg) {
+                    if (posterUrl) posterImg.src = posterUrl;
+                    posterImg.style.opacity = 1;
+                }
+                if (!v) return;
+                if (posterUrl) v.poster = posterUrl;
+                else v.removeAttribute("poster");
+
+                const warmed = pool.get(url);
+                const nextSrc = (pool.get(url)?.currentSrc || pool.get(url)?.src || url);
+                if (v.getAttribute('src') !== nextSrc) {
+                    v.src = nextSrc;
+                    v.load();
+                }
+                v.addEventListener("canplay", () => {
+                    v.play().catch(() => { });
+                    v.style.opacity = "1";
+                    setTimeout(() => { if (posterImg) posterImg.style.opacity = 0; }, 200);
+                }, { once: true });
+
+                const idx = VIDEOS.indexOf(url);
+                const next = idx + 1;
+                if (next < VIDEOS.length) {
+                    const nextUrl = VIDEOS[next];
+                    if (!pool.has(nextUrl)) {
+                        // Preload
+                    }
+                }
+            }
+
+            document.addEventListener("DOMContentLoaded", function () {
+                warmUpVideos(VIDEOS);
+
+                (function () {
+                    var segs = Array.prototype.slice.call(document.querySelectorAll(".seg"));
+                    var bg = document.getElementById("bg");
+                    var qCard = document.getElementById("qCard");
+                    var qTitle = document.getElementById("qTitle");
+                    var qChoices = document.getElementById("qChoices");
+                    var cta = document.getElementById("cta");
+                    var ctaBtn = document.getElementById("ctaBtn");
+                    var prevBtn = document.getElementById("prevBtn");
+                    var nextBtn = document.getElementById("nextBtn");
+                    var promo = document.querySelector(".campaign");
+                    var stage = document.querySelector(".stage");
+
+                    if (!segs.length || !bg || !qCard || !cta) return;
+
+                    var STEPS = [
+                        { name: "interest", title: "整体に\n興味がありますか？", options: [["行ったことがなく興味あり", "interested"], ["通ったことがあり興味あり", "somewhat_interested"], ["通っていたが興味なし", "not_much"], ["行ったこともなく興味なし", "not_at_all"]] },
+                        { name: "experience", title: "身体のために\nしていることはありますか？", options: [["運動", "never"], ["ピラティス・ヨガ", "once"], ["ジム・筋トレ", "few_times"], ["あまりやっていない", "regularly"]] },
+                        { name: "effect", title: "美容整体に\n求める変化は？", options: [["小顔や肩甲骨見せ等の美容面", "skin_condition"], ["代謝改善によるダイエット効果", "relax_stress"], ["肩こりや腰痛の緩和", "face_lift"], ["姿勢の改善", "other"]] },
+                        { name: "important", title: "整体で\n重視する点は？", options: [["料金", "price"], ["効果", "effect"], ["スタッフとの相性", "atmosphere"], ["立地的な通いやすさ", "location"]] },
+                        { name: "final" },
+                    ];
+
+                    var answers = new Map();
+                    var stepIndex = 0;
+                    var timer = null;
+                    var startedAt = 0;
+
+                    function mountStep(i) {
+                        stepIndex = Math.max(0, Math.min(4, i));
+                        updateStepbar();
+                        clearInterval(timer);
+                        startedAt = Date.now();
+
+                        if (promo) promo.style.display = stepIndex === 4 ? "none" : "";
+                        if (stage) stage.classList.toggle("no-before", stepIndex === 4);
+
+                        const mainVideo = document.getElementById("mainVideo");
+                        if (stepIndex < 4) {
+                            let posterUrl = `question/assets/video/bg${stepIndex + 1}-thumb.webp`;
+                            showVideo(VIDEOS[stepIndex], bg, posterUrl);
+                            if (mainVideo) mainVideo.style.display = "";
+                        } else {
+                            if (mainVideo) mainVideo.style.display = "none";
+                            let img = bg.querySelector("img");
+                            if (!img) { img = document.createElement("img"); bg.appendChild(img); }
+                            img.src = FINAL_IMAGE;
+                        }
+
+                        if (stepIndex < 4) {
+                            qCard.hidden = false;
+                            cta.hidden = true;
+                            var step = STEPS[stepIndex];
+                            qTitle.innerHTML = step.title.replace(/\n/g, "<br>");
+                            qChoices.innerHTML = "";
+                            step.options.forEach(function (pair) {
+                                var label = pair[0], val = pair[1];
+                                var btn = document.createElement("button");
+                                btn.type = "button";
+                                btn.innerHTML = label.replace(/\n/g, "<br>");
+                                btn.addEventListener("click", function () {
+                                    answers.set(step.name, val);
+                                    if (window.dataLayer) window.dataLayer.push({ event: "lp_answer", step: step.name, stepIndex: stepIndex, answer_label: label, answer_value: val });
+                                    next("answered");
+                                });
+                                qChoices.appendChild(btn);
+                            });
+                            timer = setInterval(tick, 100);
+                        } else {
+                            qCard.hidden = true;
+                            // SKIPPED CTA: Auto transition
+                            goNext("auto");
+                        }
+
+                        if (prevBtn) prevBtn.classList.toggle("is-hidden", stepIndex === 0);
+                        if (nextBtn) nextBtn.classList.toggle("is-hidden", stepIndex === 4);
+                    }
+
+                    function updateStepbar() {
+                        segs.forEach(function (seg, idx) {
+                            var fill = seg.querySelector("i");
+                            if (!fill) return;
+                            fill.style.width = idx < stepIndex ? "100%" : (idx === stepIndex ? "0%" : "0%");
+                            seg.classList.toggle("active", idx === stepIndex);
+                        });
+                    }
+
+                    function tick() {
+                        var elapsed = Date.now() - startedAt;
+                        var remain = Math.max(REDIRECT_AFTER_MS - elapsed, 0);
+                        var p = Math.min(elapsed / REDIRECT_AFTER_MS, 1);
+                        var seg = segs[stepIndex];
+                        if (!seg) return;
+                        var activeFill = seg.querySelector("i");
+                        if (activeFill) activeFill.style.width = (p * 100).toFixed(2) + "%";
+                        if (remain === 0) {
+                            clearInterval(timer);
+                            if (stepIndex < 4) next("timeout");
+                        }
+                    }
+
+                    function next(reason) {
+                        clearInterval(timer);
+                        if (stepIndex < 4) {
+                            var fill = segs[stepIndex] && segs[stepIndex].querySelector("i");
+                            if (fill) fill.style.width = "100%";
+                            mountStep(stepIndex + 1);
+                        }
+                    }
+
+                    function prev() {
+                        clearInterval(timer);
+                        if (stepIndex > 0) mountStep(stepIndex - 1);
+                    }
+
+                    function goNext(reason) {
+                        var qSec = document.getElementById('question-lp-section');
+                        var sSec = document.getElementById('swipe-lp-section');
+                        if (qSec && sSec) {
+                            qSec.style.opacity = '0';
+                            setTimeout(() => {
+                                qSec.style.display = 'none';
+                                sSec.style.display = 'block';
+                                setTimeout(() => {
+                                    sSec.style.opacity = '1';
+                                    // Init Swiper NOW
+                                    if (typeof window.initSwipeLP === 'function') {
+                                        window.initSwipeLP();
+                                    }
+                                    var p1Video = document.querySelector('.page-1 video');
+                                    if (p1Video) {
+                                        p1Video.play().catch(e => console.log('Swipe LP video play error:', e));
+                                    }
+                                }, 50);
+                            }, 500);
+                        }
+                    }
+
+                    if (ctaBtn) ctaBtn.addEventListener("click", function () { goNext("cta"); });
+                    if (prevBtn) prevBtn.addEventListener("click", prev);
+                    if (nextBtn) nextBtn.addEventListener("click", () => { if (stepIndex < 4) next("nav"); });
+
+                    mountStep(0);
+                })();
+            });
+
+            document.addEventListener("DOMContentLoaded", () => {
+                const phone = document.querySelector(".phone");
+                const canvas = document.querySelector(".canvas");
+                if (!phone || !canvas) return;
+                const BASE_W = 375, BASE_H = 645;
+                const fit = () => {
+                    const w = phone.clientWidth;
+                    const h = phone.clientHeight;
+                    const s = Math.min(w / BASE_W, h / BASE_H);
+                    canvas.style.transform = `scale(${s})`;
+                };
+                new ResizeObserver(fit).observe(phone);
+                fit();
+            });
+        })();
+    </script>
+</body>
+
+</html>
